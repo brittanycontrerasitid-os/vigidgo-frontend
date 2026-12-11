@@ -1,0 +1,54 @@
+<div class="pagina">
+  <h1>Reportar incidencia</h1>
+  <p>En emergencias llama al 911.</p>
+
+  @if (folio() === '') {
+    <div class="formulario">
+      <label>Tipo de incidente</label>
+      <select [(ngModel)]="reporte.tipo">
+        <option>Robo o asalto</option>
+        <option>Alumbrado deficiente</option>
+        <option>Vandalismo</option>
+        <option>Accidente vial</option>
+        <option>Riña</option>
+        <option>Otro</option>
+      </select>
+
+      <label>Gravedad</label>
+      <select [(ngModel)]="reporte.gravedad">
+        <option>Baja</option>
+        <option>Media</option>
+        <option>Alta</option>
+      </select>
+
+      <label>Zona</label>
+      <select [(ngModel)]="reporte.zona">
+        <option>Norte</option>
+        <option>Nororiente</option>
+        <option>Poniente</option>
+        <option>Centro Histórico</option>
+        <option>Oriente</option>
+        <option>Zona Sur</option>
+        <option>Parque Industrial</option>
+      </select>
+
+      <label>Dirección o referencia</label>
+      <input type="text" [(ngModel)]="reporte.direccion" placeholder="Calle y referencia">
+
+      <label>Descripción</label>
+      <textarea [(ngModel)]="reporte.descripcion" placeholder="Cuenta qué pasó y a qué hora."></textarea>
+
+      <button (click)="enviar()">Enviar reporte</button>
+
+      @if (error() !== '') {
+        <p class="error">{{ error() }}</p>
+      }
+    </div>
+  } @else {
+    <div class="exito">
+      <h2>¡Recibimos tu reporte!</h2>
+      <p>Folio: <strong>{{ folio() }}</strong></p>
+      <button (click)="otroReporte()">Reportar otro</button>
+    </div>
+  }
+</div>

@@ -1,0 +1,6 @@
+.pagina { max-width: 600px; margin: 40px auto; font-family: Arial, sans-serif; }
+.tarjeta { border: 1px solid #ddd; border-radius: 8px; padding: 16px; margin-bottom: 12px; background: #fff; }
+.arriba { display: flex; justify-content: space-between; }
+.estado { background: #fbe9e3; color: #b5472b; padding: 2px 10px; border-radius: 12px; font-size: 14px; }
+.fecha { color: #888; font-size: 14px; }
+.error { color: red; }

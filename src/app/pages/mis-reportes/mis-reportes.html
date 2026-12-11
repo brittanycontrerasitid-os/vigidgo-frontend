@@ -1,0 +1,25 @@
+<div class="pagina">
+  <h1>Mis reportes</h1>
+  <p>Da seguimiento a lo que has reportado.</p>
+
+  @if (error() !== '') {
+    <p class="error">{{ error() }}</p>
+  }
+
+  @if (reportes().length === 0 && error() === '') {
+    <p>Todavía no hay reportes.</p>
+  }
+
+  @for (r of reportes(); track r.id) {
+    <div class="tarjeta">
+      <div class="arriba">
+        <strong>{{ folio(r.id) }}</strong>
+        <span class="estado">{{ r.estado }}</span>
+      </div>
+      <h3>{{ r.tipo }}</h3>
+      <p>{{ r.direccion }} · {{ r.zona }}</p>
+      <p>Gravedad: {{ r.gravedad }}</p>
+      <p class="fecha">{{ r.fecha | date: 'dd/MM/yyyy, h:mm a' }}</p>
+    </div>
+  }
+</div>
